@@ -1,0 +1,167 @@
+/* Reading selection. Layout follows the width of its block, including sidebars. */
+.mspdb-home {
+	--mspdb-ink: #173c38;
+	--mspdb-muted: #50615c;
+	--mspdb-rule: #d4dcd6;
+	container: mspdb-home / inline-size;
+	color: var(--mspdb-ink);
+	background: #fcfbf7;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: clamp(16px, 2.6vw, 36px);
+	text-align: start;
+	font: 400 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	overflow-wrap: anywhere;
+}
+.mspdb-home *, .mspdb-home *::before, .mspdb-home *::after { box-sizing: border-box; }
+.mspdb-home .mspdb-home-bar {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	border-bottom: 1px solid var(--mspdb-ink);
+	padding-bottom: 14px;
+}
+.mspdb-home .mspdb-home-bar h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: 400 clamp(25px, 3.2cqi, 34px)/1.16 Georgia, "Yu Mincho", serif;
+	letter-spacing: -.025em;
+	text-transform: none;
+}
+.mspdb-home .mspdb-home-bar h2::before, .mspdb-home .mspdb-home-bar h2::after { content: none; }
+.mspdb-home .mspdb-home-bar a, .mspdb-home a.mspdb-home-item {
+	color: var(--mspdb-ink);
+	text-decoration: none;
+	background: none;
+	box-shadow: none;
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+.mspdb-home .mspdb-home-bar a, .mspdb-home .mspdb-home-read {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font: 550 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.mspdb-home .mspdb-home-bar a { min-height: 28px; }
+.mspdb-home .mspdb-home-bar a span, .mspdb-home .mspdb-home-read span { font: 400 19px/1 Georgia, serif; }
+.mspdb-home .mspdb-home-items {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0 32px;
+}
+.mspdb-home a.mspdb-home-item {
+	display: grid;
+	grid-template-columns: clamp(78px, 23cqi, 124px) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(14px, 3cqi, 24px);
+	padding-block: clamp(20px, 2.6cqi, 30px) 0;
+	min-width: 0;
+}
+.mspdb-home a.mspdb-home-item + .mspdb-home-item {
+	margin-top: 20px;
+	border-top: 1px solid var(--mspdb-rule);
+}
+.mspdb-home .mspdb-home-art {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1.4142;
+	background: #fff;
+	box-shadow: 0 1px 2px #152c2829, 0 6px 12px #152c2814;
+}
+.mspdb-home .mspdb-home-art img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+.mspdb-home .mspdb-home-art:empty {
+	background: radial-gradient(circle at 65% 29%, var(--mspdb-sun, #efd29a) 10%, transparent 10.6%),
+		radial-gradient(ellipse 121% 65% at 0 105%, var(--mspdb-near, #1d4942) 73%, transparent 74%),
+		radial-gradient(ellipse 112% 65% at 99% 91%, var(--mspdb-far, #789687) 76%, transparent 77%), var(--mspdb-sky, #dae4db);
+}
+.mspdb-home .mspdb-home-item:nth-child(2n) .mspdb-home-art:empty { --mspdb-near: #853e2c; --mspdb-far: #ca7851; --mspdb-sky: #f7e0c7; --mspdb-sun: #fffbec; }
+.mspdb-home .mspdb-home-item:nth-child(3n) .mspdb-home-art:empty { --mspdb-near: #263c53; --mspdb-far: #7593a3; --mspdb-sky: #dbe5e6; --mspdb-sun: #fff0c7; }
+.mspdb-home .mspdb-home-copy { display: block; min-width: 0; }
+.mspdb-home .mspdb-home-meta {
+	display: block;
+	color: var(--mspdb-muted);
+	font-size: 11px;
+	font-weight: 550;
+	letter-spacing: .11em;
+	text-transform: uppercase;
+}
+.mspdb-home .mspdb-home-title {
+	display: block;
+	margin-top: 5px;
+	font: 400 clamp(21px, 2.45cqi, 27px)/1.18 Georgia, "Yu Mincho", serif;
+	letter-spacing: -.02em;
+	text-wrap: balance;
+}
+.mspdb-home .mspdb-home-summary {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	color: var(--mspdb-muted);
+	font-size: 14px;
+	line-height: 1.55;
+	margin-top: 8px;
+}
+.mspdb-home .mspdb-home-read { margin-top: 13px; }
+.mspdb-home .mspdb-home-bar a:hover,
+.mspdb-home .mspdb-home-item:is(:hover, :focus-visible) .mspdb-home-title { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.mspdb-home .mspdb-home-bar a:focus-visible, .mspdb-home a.mspdb-home-item:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@container mspdb-home (max-width: 490px) {
+	.mspdb-home .mspdb-home-summary { -webkit-line-clamp: 2; font-size: 13px; margin-top: 5px; }
+	.mspdb-home .mspdb-home-read { margin-top: 8px; }
+	.mspdb-home .mspdb-home-meta { font-size: 10px; }
+	.mspdb-home .mspdb-home-title { margin-top: 3px; }
+}
+@container mspdb-home (max-width: 265px) {
+	.mspdb-home a.mspdb-home-item { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+	.mspdb-home .mspdb-home-title { font-size: 18px; }
+	.mspdb-home .mspdb-home-summary { display: none; }
+}
+@container mspdb-home (min-width: 510px) and (max-width: 899px) {
+	.mspdb-home .mspdb-home-count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+	.mspdb-home .mspdb-home-items.mspdb-home-count-3 a.mspdb-home-item {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		margin-top: 0;
+		border-top: none;
+	}
+	.mspdb-home .mspdb-home-count-3 .mspdb-home-art { width: min(100%, 112px); }
+	.mspdb-home .mspdb-home-count-3 .mspdb-home-title { font-size: 20px; }
+	.mspdb-home .mspdb-home-count-3 .mspdb-home-summary { -webkit-line-clamp: 2; }
+}
+@container mspdb-home (min-width: 510px) and (max-width: 649px) {
+	.mspdb-home .mspdb-home-count-4 { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 18px; }
+	.mspdb-home .mspdb-home-count-4 a.mspdb-home-item { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+	.mspdb-home .mspdb-home-count-4 a.mspdb-home-item:nth-child(2) { border-top: 0; margin-top: 0; }
+	.mspdb-home .mspdb-home-count-4 .mspdb-home-title { font-size: 19px; }
+	.mspdb-home .mspdb-home-count-4 .mspdb-home-summary { display: none; }
+}
+@container mspdb-home (min-width: 650px) {
+	.mspdb-home :is(.mspdb-home-count-2, .mspdb-home-count-4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.mspdb-home :is(.mspdb-home-count-2, .mspdb-home-count-4) a.mspdb-home-item:nth-child(2) { border-top: 0; margin-top: 0; }
+	.mspdb-home .mspdb-home-items:not(.mspdb-home-count-1) a.mspdb-home-item { grid-template-columns: clamp(88px, 12cqi, 130px) minmax(0, 1fr); gap: clamp(16px, 2cqi, 24px); }
+}
+@container mspdb-home (min-width: 900px) {
+	.mspdb-home .mspdb-home-count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.mspdb-home .mspdb-home-items.mspdb-home-count-3 a.mspdb-home-item { border-top: 0; margin-top: 0; grid-template-columns: clamp(84px, 8.6cqi, 110px) minmax(0, 1fr); gap: 16px; }
+	.mspdb-home .mspdb-home-count-3 .mspdb-home-title { font-size: 22px; }
+	.mspdb-home .mspdb-home-count-3 .mspdb-home-summary { -webkit-line-clamp: 2; }
+}
